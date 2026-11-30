@@ -30,13 +30,12 @@ body{
   margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
   background:linear-gradient(160deg,#fbffff 0%,#e9fbff 45%,#d6f4fc 100%);
-  background-attachment:fixed;
 }
 /* ---------- ambient orbs (parallax + pointer) ---------- */
 .orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;will-change:transform;
   background:radial-gradient(circle at 32% 28%,#fff 0,rgba(255,255,255,.9) 8%,var(--c) 45%,transparent 72%);
-  filter:blur(1px);opacity:.75}
+  opacity:.75}
 .orb.o1{--c:#7be7ff;width:340px;height:340px;left:-120px;top:8%}
 .orb.o2{--c:#a4eeff;width:280px;height:280px;right:-110px;top:38%}
 .orb.o3{--c:#5fd8f2;width:420px;height:420px;left:20%;bottom:-200px;opacity:.6}
@@ -44,8 +43,6 @@ body{
 .orb i{position:absolute;inset:0;border-radius:50%;animation:drift 14s ease-in-out infinite alternate}
 .o2 i{animation-duration:17s;animation-delay:-5s}.o3 i{animation-duration:20s;animation-delay:-9s}.o4 i{animation-duration:11s;animation-delay:-3s}
 @keyframes drift{to{transform:translate3d(30px,-34px,0) scale(1.1)}}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- scroll progress ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));
@@ -58,12 +55,11 @@ body{
   background:linear-gradient(var(--ang),rgba(255,255,255,.66),rgba(255,255,255,.22));
   border:1px solid rgba(255,255,255,.8);
   box-shadow:
-    0 20px 50px rgba(31,139,169,.13),
-    0 2px 6px rgba(31,139,169,.06),
+    0 12px 30px rgba(31,139,169,.12),
     inset 0 1px 1px rgba(255,255,255,.98),
     inset 0 -1px 1px rgba(255,255,255,.3),
     inset 0 0 22px rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  -webkit-backdrop-filter:blur(14px) saturate(165%);backdrop-filter:blur(14px) saturate(165%);
   transition:box-shadow .4s var(--ease);
 }
 /* specular highlight that follows touch / pointer / scroll */
@@ -120,7 +116,7 @@ h1 span{background:linear-gradient(120deg,#12c0e6,#0689b8);-webkit-background-cl
 .stat strong{font-size:20px;letter-spacing:-.04em;color:#079fc7}
 .stat small{display:block;color:#78949e;font-size:9.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
 .flip{display:inline-block;animation:flip .45s var(--ease)}
-@keyframes flip{from{transform:translateY(40%) rotateX(-70deg);opacity:0;filter:blur(3px)}}
+@keyframes flip{from{transform:translateY(35%);opacity:0}}
 
 /* ---------- section + day cards ---------- */
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 4px 14px}
@@ -128,9 +124,8 @@ h1 span{background:linear-gradient(120deg,#12c0e6,#0689b8);-webkit-background-cl
 .section-head span{font-size:10.5px;color:#72909a;font-weight:700;letter-spacing:.06em}
 .touch-hint{display:flex;align-items:center;gap:7px;color:#73949e;font-size:11px;margin:-4px 4px 14px}
 .day-card{border-radius:26px;margin:0 0 13px;padding:18px 18px 8px;
-  transform-style:preserve-3d;will-change:transform;
-  opacity:0;filter:blur(10px)}
-.day-card.in{opacity:1;filter:none;transition:opacity .8s var(--ease),filter .8s var(--ease)}
+  opacity:0}
+.day-card.in{opacity:1;transition:opacity .7s var(--ease)}
 .day-card.today{box-shadow:0 20px 60px rgba(7,168,212,.25),0 0 0 1.5px rgba(53,201,232,.6),inset 0 1px 1px #fff}
 .day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .day-name{display:flex;align-items:center;gap:12px}
@@ -146,11 +141,10 @@ h1 span{background:linear-gradient(120deg,#12c0e6,#0689b8);-webkit-background-cl
 .subject{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
 .chip{font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:99px;white-space:nowrap}
 .chip.done{color:#5d8a95;background:rgba(200,225,232,.5)}
-.chip.live{color:#fff;background:linear-gradient(135deg,#3fd5f0,#079fca);box-shadow:0 4px 14px #14b5dd66;animation:glow 1.8s ease-in-out infinite}
+.chip.live{color:#fff;background:linear-gradient(135deg,#3fd5f0,#079fca);box-shadow:0 4px 14px #14b5dd66}
 .chip.next{color:#0a89ad;background:#d9f8ff;border:1px solid #fff}
 .chip.soon{display:none}
 .exam.is-done .subject{opacity:.5}
-@keyframes glow{50%{box-shadow:0 4px 22px #14b5ddcc}}
 
 .note{border-radius:24px;padding:17px 19px;margin-top:20px;font-size:12px;line-height:1.65;color:#527783}
 .note b{color:#168aa7}
@@ -158,7 +152,7 @@ footer{text-align:center;color:#86a5af;font-size:10px;letter-spacing:.1em;paddin
 
 /* ---------- dock ---------- */
 .dock-wrap{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:55;display:flex;justify-content:center;pointer-events:none}
-.dock{pointer-events:auto;position:relative;display:flex;gap:2px;padding:6px;border-radius:99px;max-width:calc(100% - 20px)}
+.dock{pointer-events:auto;position:relative;display:flex;gap:2px;padding:6px;border-radius:99px;max-width:calc(100% - 20px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .dock button{position:relative;z-index:2;appearance:none;border:0;background:none;font:inherit;color:#4d7886;cursor:pointer;
   min-width:44px;height:44px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:750;letter-spacing:-.01em;
   display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:color .3s,transform .5s var(--spring)}
@@ -169,16 +163,22 @@ footer{text-align:center;color:#86a5af;font-size:10px;letter-spacing:.1em;paddin
 .pill{position:absolute;z-index:1;top:6px;left:0;height:44px;border-radius:99px;pointer-events:none;
   background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(190,244,255,.7));
   box-shadow:inset 0 1px 2px #fff,0 6px 18px rgba(24,175,214,.28),0 0 0 1px rgba(255,255,255,.9);
-  transition:transform .55s var(--spring),width .55s var(--spring)}
+  transform-origin:50% 50%;will-change:transform,width;
+  transition:transform .55s var(--spring),width .55s var(--spring),background .3s,box-shadow .3s}
+.pill.grab{transition:transform .2s var(--ease),width .2s var(--ease),background .3s,box-shadow .3s;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(170,240,255,.62));
+  box-shadow:inset 0 1px 2px #fff,inset 0 -6px 14px rgba(40,200,235,.18),0 12px 28px rgba(24,175,214,.38),0 0 0 1.5px rgba(255,255,255,.98)}
+.dock.dragging{cursor:grabbing}
+.dock.dragging button.on{transform:scale(1.1)}
+.dock button:focus-visible{outline:2px solid #35c9e8;outline-offset:-2px}
 
 @media (max-width:420px){
   .exam{grid-template-columns:80px 1fr auto;gap:8px}
   .dock button{min-width:40px;padding:0 8px}
 }
-@media (hover:hover){.glass:hover{box-shadow:0 26px 60px rgba(31,139,169,.18),0 2px 6px rgba(31,139,169,.06),inset 0 1px 1px #fff}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
-  .day-card{opacity:1;filter:none}
+  .day-card{opacity:1}
 }
 </style>
 </head>
@@ -187,7 +187,6 @@ footer{text-align:center;color:#86a5af;font-size:10px;letter-spacing:.1em;paddin
 <div class="orbs" aria-hidden="true">
   <div class="orb o1"><i></i></div><div class="orb o2"><i></i></div><div class="orb o3"><i></i></div><div class="orb o4"><i></i></div>
 </div>
-<div class="grain" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="fx"></defs></svg>
 
 <header class="topbar glass" id="topbar">
@@ -295,125 +294,164 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
-/* ================= LIQUID LIGHT (pointer / touch) ================= */
-const cards = $$('.glass:not(.dock):not(.topbar)').filter(el => el.classList.contains('day-card') || el.id==='hero' || el.classList.contains('note'));
-const state = new Map(); // per-element tilt state
-let scrollVel = 0, lastY = scrollY, lastT = performance.now();
-function st(el){ if(!state.has(el)) state.set(el,{rx:0,ry:0,trx:0,try:0,sc:1,tsc:1,hover:false}); return state.get(el); }
 
-function light(el,x,y,pressed){
+/* ================= LIQUID LIGHT + SCROLL (on-demand loop, no idle cost) ================= */
+const tiltable = new Set([...$$('.day-card'), $('#hero'), $('.note')]);
+const state = new Map();
+$$('.glass').forEach(el => state.set(el,{rx:0,ry:0,trx:0,try:0,sc:1,tsc:1,hover:false,press:false,light:true}));
+const visible = new Set();
+const vio = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){ visible.add(e.target); state.get(e.target).light = true; } else visible.delete(e.target); }); kick(); }, {rootMargin:'120px 0px'});
+tiltable.forEach(el => vio.observe(el));
+
+const orbs = $$('.orb'), orbSpeed = [.12,.2,.08,.16];
+const progress = $('#progress'), topbar = $('#topbar');
+let running = false, scrollVel = 0, lastY = scrollY, lastT = 0, mouseX = 0, mouseY = 0, px = 0, py = 0, lastMove = 0;
+function kick(){ if(!running){ running = true; lastT = performance.now(); lastY = scrollY; requestAnimationFrame(frame); } }
+
+function light(el,x,y){
   const r = el.getBoundingClientRect();
-  const px = clamp((x-r.left)/r.width,0,1), py = clamp((y-r.top)/r.height,0,1);
-  el.style.setProperty('--mx',(px*100)+'%'); el.style.setProperty('--my',(py*100)+'%');
-  el.style.setProperty('--ang',(110 + px*50 - py*20)+'deg');
-  if (pressed !== undefined) el.style.setProperty('--press', pressed?1:0);
-  return [px,py];
+  const fx = clamp((x-r.left)/r.width,0,1), fy = clamp((y-r.top)/r.height,0,1);
+  el.style.setProperty('--mx',(fx*100).toFixed(1)+'%'); el.style.setProperty('--my',(fy*100).toFixed(1)+'%');
+  el.style.setProperty('--ang',(110 + fx*50 - fy*20).toFixed(0)+'deg');
+  return [fx,fy];
 }
 function ripple(el,x,y){
   if(reduce) return; const r = el.getBoundingClientRect();
-  const s = document.createElement('span'); s.className='ripple';
-  s.style.left = (x-r.left)+'px'; s.style.top = (y-r.top)+'px'; el.appendChild(s);
-  setTimeout(()=>s.remove(),950);
+  const sp = document.createElement('span'); sp.className='ripple';
+  sp.style.left = (x-r.left)+'px'; sp.style.top = (y-r.top)+'px'; el.appendChild(sp);
+  setTimeout(()=>sp.remove(),950);
 }
 $$('.glass').forEach(el => {
-  const s = st(el);
-  el.addEventListener('pointerenter', ()=>{ s.hover = true; });
+  const s = state.get(el), tilt = tiltable.has(el);
+  el.addEventListener('pointerenter', e => { s.hover = e.pointerType==='mouse'; });
   el.addEventListener('pointermove', e => {
-    const [px,py] = light(el,e.clientX,e.clientY, e.buttons>0 || e.pointerType==='touch');
-    if (e.pointerType==='mouse' && fine && cards.includes(el)){ s.try = (px-.5)*7; s.trx = -(py-.5)*7; }
+    const t = e.timeStamp; if(t - lastMove < 14 && e.pointerType!=='mouse') return; lastMove = t;
+    const [fx,fy] = light(el,e.clientX,e.clientY);
+    if(e.pointerType==='touch'||e.buttons>0){ s.press = true; el.style.setProperty('--press',1); }
+    if(e.pointerType==='mouse' && fine && tilt){ s.try = (fx-.5)*6; s.trx = -(fy-.5)*6; kick(); }
   });
   el.addEventListener('pointerdown', e => {
-    light(el,e.clientX,e.clientY,true); ripple(el,e.clientX,e.clientY);
-    s.tsc = el.classList.contains('dock')||el.id==='topbar' ? .97 : .978;
+    s.press = true; light(el,e.clientX,e.clientY); el.style.setProperty('--press',1); ripple(el,e.clientX,e.clientY);
+    if(tilt){ s.tsc = .978; kick(); }
   });
-  const up = () => { el.style.setProperty('--press',0); s.tsc = 1; };
+  const up = () => { s.press = false; el.style.setProperty('--press',0); if(tilt){ s.tsc = 1; kick(); } };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('pointerleave', () => { s.hover=false; s.trx=s.try=0; up(); });
+  el.addEventListener('pointerleave', () => { s.hover = false; s.trx = s.try = 0; up(); });
 });
-// exam rows get their own ripple too
 $$('.exam').forEach(el => el.addEventListener('pointerdown', e => ripple(el.closest('.glass'),e.clientX,e.clientY)));
 
-/* ================= SCROLL: light sweep, velocity, parallax, progress ================= */
-const orbs = $$('.orb'), orbSpeed = [.12,.2,.08,.16];
-const progress = $('#progress'), topbar = $('#topbar');
-let mouseX = 0, mouseY = 0, px = 0, py = 0;
-addEventListener('pointermove', e => { mouseX = e.clientX/innerWidth - .5; mouseY = e.clientY/innerHeight - .5; }, {passive:true});
-addEventListener('deviceorientation', e => { if(e.gamma!=null){ mouseX = clamp(e.gamma/45,-.5,.5); mouseY = clamp((e.beta-45)/90,-.5,.5);} }, {passive:true});
+if (fine) addEventListener('pointermove', e => { mouseX = e.clientX/innerWidth - .5; mouseY = e.clientY/innerHeight - .5; kick(); }, {passive:true});
+addEventListener('scroll', kick, {passive:true}); addEventListener('resize', kick);
 
 function frame(now){
-  const y = scrollY, dt = Math.max(16, now-lastT);
-  const v = (y-lastY)/dt*16; lastY = y; lastT = now;
-  scrollVel += (v - scrollVel)*.14;
-  const skew = reduce ? 0 : clamp(scrollVel*.06,-2,2);
-  px += (mouseX-px)*.05; py += (mouseY-py)*.05;
+  const y = scrollY, dt = Math.max(8, now-lastT); lastT = now;
+  scrollVel += ((y-lastY)/dt*16 - scrollVel)*.2; lastY = y;
+  px += (mouseX-px)*.06; py += (mouseY-py)*.06;
+  const scrolling = Math.abs(scrollVel) > .03;
+  let busy = scrolling || Math.abs(mouseX-px) > .002 || Math.abs(mouseY-py) > .002;
 
-  orbs.forEach((o,i)=>{
-    const ty = -y*orbSpeed[i] + py*30*(i+1), tx = px*40*(i%2?-1:1)*(i+1);
-    o.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+  // reads first, writes after (no layout thrash)
+  const vh = innerHeight, rects = [];
+  visible.forEach(el => rects.push([el, el.getBoundingClientRect()]));
+
+  const maxS = Math.max(1, document.documentElement.scrollHeight - vh);
+  progress.style.setProperty('--p', clamp(y/maxS,0,1).toFixed(4));
+  topbar.classList.toggle('shrunk', y > 40);
+  if (!reduce) orbs.forEach((o,i) => {
+    o.style.transform = `translate3d(${(px*40*(i%2?-1:1)*(i+1)).toFixed(1)}px,${(-y*orbSpeed[i] + py*30*(i+1)).toFixed(1)}px,0)`;
   });
-  progress.style.setProperty('--p', clamp(y/(document.documentElement.scrollHeight-innerHeight),0,1));
-  topbar.classList.toggle('shrunk', y>40);
 
-  const vh = innerHeight;
-  cards.forEach(el => {
-    const s = st(el), r = el.getBoundingClientRect();
-    if (r.bottom < -80 || r.top > vh+80) return;
-    // when not being touched, light slides across the glass as it moves through the viewport
-    if (!s.hover && !(+el.style.getPropertyValue('--press'))){
+  rects.forEach(([el,r]) => {
+    const s = state.get(el);
+    if (!s.hover && !s.press && (scrolling || s.light)){
       const t = clamp((r.top + r.height/2)/vh,0,1);
-      el.style.setProperty('--my', (100 - t*100)+'%');
-      el.style.setProperty('--mx', (30 + t*40 + scrollVel*2)+'%');
-      el.style.setProperty('--ang', (120 + t*40)+'deg');
+      el.style.setProperty('--my',(100 - t*100).toFixed(1)+'%');
+      el.style.setProperty('--mx',(30 + t*40 + clamp(scrollVel,-6,6)*2).toFixed(1)+'%');
+      el.style.setProperty('--ang',(120 + t*40).toFixed(0)+'deg');
+      s.light = false;
     }
-    s.rx += (s.trx - s.rx)*.12; s.ry += (s.try - s.ry)*.12; s.sc += (s.tsc - s.sc)*.18;
-    el.style.transform = `perspective(900px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) scale(${s.sc.toFixed(4)}) skewY(${skew.toFixed(2)}deg)`;
+    s.rx += (s.trx - s.rx)*.14; s.ry += (s.try - s.ry)*.14; s.sc += (s.tsc - s.sc)*.2;
+    const moving = Math.abs(s.trx-s.rx) > .02 || Math.abs(s.try-s.ry) > .02 || Math.abs(s.tsc-s.sc) > .001;
+    if (moving) busy = true;
+    if (!moving && s.trx===0 && s.try===0 && s.tsc===1){ if(el.style.transform) el.style.transform = ''; }
+    else el.style.transform = `perspective(900px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) scale(${s.sc.toFixed(4)})`;
   });
-  requestAnimationFrame(frame);
+  sync();
+  if (busy) requestAnimationFrame(frame); else running = false;
 }
-requestAnimationFrame(frame);
+kick();
 
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if(e.isIntersecting){ const el=e.target; el.style.transitionDelay = (el.dataset.i%2)*60+'ms'; el.classList.add('in'); io.unobserve(el); }
-}), {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+}), {threshold:.05, rootMargin:'0px 0px -4% 0px'});
 $$('.day-card').forEach(el => io.observe(el));
 
-/* ================= DOCK (liquid pill) ================= */
+/* ================= DOCK: tap, or press + slide like iOS ================= */
 const dock = $('#dock'), pill = $('#pill');
 const items = [{l:'Semua',s:'Ujian',t:'#hero'}, ...DAYS.map(d=>({l:d.n.slice(0,3),s:d.d+' Des',t:'#day-'+d.d}))];
 items.forEach((it,i)=>{
-  const b = document.createElement('button'); b.type='button';
-  b.innerHTML = `${it.l}<small>${it.s}</small>`; b.dataset.i = i;
-  b.addEventListener('click', ()=>{
-    const t = $(it.t); const top = i===0 ? 0 : t.getBoundingClientRect().top + scrollY - 84;
-    scrollTo({top, behavior: reduce?'auto':'smooth'}); if(navigator.vibrate) navigator.vibrate(8);
-  });
+  const b = document.createElement('button'); b.type='button'; b.innerHTML = `${it.l}<small>${it.s}</small>`; b.setAttribute('aria-label', it.l+' '+it.s);
+  b.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(i); } });
   dock.appendChild(b);
 });
-const btns = $$('#dock button'); let active = -1, lastX = 0;
+const btns = $$('#dock button');
+let active = -1, dragging = false, startX = 0, lastPX = 0, dragIdx = -1, lastPos = 0, settleT = 0;
+function go(i){
+  const t = $(items[i].t); const top = i===0 ? 0 : t.getBoundingClientRect().top + scrollY - 84;
+  scrollTo({top, behavior: reduce?'auto':'smooth'});
+}
+function setPill(x,w,sc){ pill.style.width = w+'px'; pill.style.transform = `translateX(${x.toFixed(1)}px) scale(${sc})`; }
+function mark(i){ btns.forEach((b,k)=>b.classList.toggle('on',k===i)); }
 function place(i){
-  if(i===active) return; active=i;
-  btns.forEach((b,k)=>b.classList.toggle('on',k===i));
-  const b = btns[i]; const x = b.offsetLeft, w = b.offsetWidth;
-  const stretch = Math.abs(x-lastX); lastX = x;
-  // squash & stretch like liquid: widen briefly while travelling, then settle
-  pill.style.width = (w + Math.min(stretch*.5,40))+'px'; pill.style.transform = `translateX(${x - Math.min(stretch*.25,20)*(x>lastX?0:1)}px)`;
-  setTimeout(()=>{ pill.style.width = w+'px'; pill.style.transform = `translateX(${x}px)`; }, 140);
+  if(i === active) return; active = i; mark(i);
+  const b = btns[i], x = b.offsetLeft, w = b.offsetWidth, dist = Math.abs(x-lastPos); lastPos = x;
+  const st = reduce ? 0 : Math.min(dist*.4,30);          // squash & stretch while travelling
+  setPill(x - st/2, w + st, 1); clearTimeout(settleT);
+  settleT = setTimeout(() => { if(!dragging) setPill(x,w,1); }, 150);
 }
 function sync(){
+  if(dragging) return;
   let idx = 0; const mid = innerHeight*.45;
-  $$('.day-card').forEach((c,i)=>{ const r=c.getBoundingClientRect(); if(r.top < mid) idx = i+1; });
+  $$('.day-card').forEach((c,i)=>{ if(c.getBoundingClientRect().top < mid) idx = i+1; });
   if (scrollY < 120) idx = 0;
   place(idx);
 }
-addEventListener('scroll', sync, {passive:true}); addEventListener('resize', ()=>{ const a=active; active=-1; place(a<0?0:a); });
-requestAnimationFrame(()=>{ active=-1; place(0); sync(); });
+function nearest(clientX){
+  const r = dock.getBoundingClientRect(), x = clientX - r.left; let best = 0, bd = 1e9;
+  btns.forEach((b,i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth/2 - x); if(d < bd){ bd = d; best = i; } });
+  return best;
+}
+dock.addEventListener('pointerdown', e => {
+  dragging = true; startX = lastPX = e.clientX; dragIdx = nearest(e.clientX);
+  dock.setPointerCapture(e.pointerId); dock.classList.add('dragging'); pill.classList.add('grab'); mark(dragIdx);
+  dragMove(e.clientX);
+});
+function dragMove(cx){
+  const r = dock.getBoundingClientRect(), pad = 6, w = btns[dragIdx>=0?dragIdx:0].offsetWidth + 10;
+  const x = clamp(cx - r.left - w/2, pad - 4, r.width - pad - w + 4);
+  const st = Math.min(Math.abs(cx-lastPX)*1.6, 22); lastPX = cx;     // liquid stretch with finger speed
+  setPill(x - st/2, w + st, 1.13);
+  const idx = nearest(cx);
+  if(idx !== dragIdx){ dragIdx = idx; mark(idx); if(navigator.vibrate) navigator.vibrate(6); }
+}
+dock.addEventListener('pointermove', e => { if(dragging) dragMove(e.clientX); });
+function endDrag(e, cancel){
+  if(!dragging) return; dragging = false;
+  dock.classList.remove('dragging'); pill.classList.remove('grab');
+  const idx = cancel ? (active<0?0:active) : nearest(e.clientX);
+  active = -1; place(idx); if(!cancel) go(idx);
+}
+dock.addEventListener('pointerup', e => endDrag(e,false));
+dock.addEventListener('pointercancel', e => endDrag(e,true));
+addEventListener('resize', () => { const a = active; active = -1; place(a<0?0:a); });
+requestAnimationFrame(() => { active = -1; place(0); sync(); });
 
-/* ================= REAL REFRACTION (Chromium only; others keep frosted blur) ================= */
+/* ================= REAL REFRACTION (desktop Chromium only — too heavy for phones) ================= */
 (function refraction(){
   const ua = navigator.userAgent;
-  const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/iPhone|iPad|iPod|OPR\/|Firefox/.test(ua) && !/Android.*Firefox/.test(ua);
-  if(!chromium || reduce) return;
+  const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/iPhone|iPad|iPod|OPR\/|Firefox|Android/.test(ua);
+  if(!chromium || reduce || !fine || (navigator.hardwareConcurrency||4) < 6) return;
   const defs = $('#fx');
   function build(el,id,radius,scale,bezel){
     const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if(!w||!h) return;
@@ -428,15 +466,11 @@ requestAnimationFrame(()=>{ active=-1; place(0); sync(); });
     let f = document.getElementById(id);
     if(!f){ f = document.createElementNS('http://www.w3.org/2000/svg','filter'); f.id=id; f.setAttribute('color-interpolation-filters','sRGB'); defs.appendChild(f); }
     f.setAttribute('x','0');f.setAttribute('y','0');f.setAttribute('width',w);f.setAttribute('height',h);f.setAttribute('filterUnits','userSpaceOnUse');
-    f.innerHTML = `<feImage href="${uri}" x="0" y="0" width="${w}" height="${h}" result="m"/>
-      <feDisplacementMap in="SourceGraphic" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="B"/>`;
-    const bf = `url(#${id}) blur(3px) saturate(1.9) brightness(1.06)`;
-    el.style.backdropFilter = bf;
+    f.innerHTML = `<feImage href="${uri}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="B"/>`;
+    el.style.backdropFilter = `url(#${id}) blur(3px) saturate(1.9) brightness(1.06)`;
   }
-  const apply = () => { build(dock,'fx-dock',999,34,10); build(topbar,'fx-top',999,26,8); };
-  apply(); addEventListener('resize', apply);
-  // dock width changes slightly after fonts load
-  document.fonts && document.fonts.ready.then(apply);
+  const apply = () => build(dock,'fx-dock',999,30,10);
+  apply(); addEventListener('resize', apply); document.fonts && document.fonts.ready.then(apply);
 })();
 })();
 </script>
