@@ -185,7 +185,7 @@ footer{text-align:center;color:hsl(calc(var(--h) + 5) 20% 60.6%);font-size:10px;
 /* ---------- theme: one hue drives everything ---------- */
 @property --h{syntax:'<number>';inherits:true;initial-value:190}
 html{--h:190;transition:--h .7s cubic-bezier(.4,0,.2,1)}
-.picker{position:relative;display:flex;gap:2px;padding:5px;border-radius:99px;margin-bottom:12px;touch-action:pan-y}
+.picker{position:relative;display:flex;gap:2px;padding:5px;border-radius:99px;margin-bottom:12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .picker button{position:relative;z-index:2;flex:1;appearance:none;border:0;background:none;font:inherit;height:40px;border-radius:99px;
   font-size:12px;font-weight:700;letter-spacing:.01em;color:hsl(var(--h) 25% 42%);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
   transition:color .3s,transform .5s var(--spring)}
@@ -197,6 +197,9 @@ html{--h:190;transition:--h .7s cubic-bezier(.4,0,.2,1)}
   background:linear-gradient(145deg,rgba(255,255,255,.96),hsl(var(--h) 100% 88% / .75));
   box-shadow:inset 0 1px 2px #fff,0 6px 18px hsl(var(--h) 80% 50% / .28),0 0 0 1px rgba(255,255,255,.9);
   transition:transform .55s var(--spring),width .55s var(--spring)}
+.ppill.grab{transition:transform .2s var(--ease),width .2s var(--ease);box-shadow:inset 0 1px 2px #fff,0 10px 26px hsl(var(--h) 80% 50% / .38),0 0 0 1.5px rgba(255,255,255,.98)}
+.picker.dragging{cursor:grabbing}
+.picker.dragging button.on{transform:scale(1.08)}
 .major-name{display:block;margin-top:6px;color:hsl(var(--h) 80% 33%);font-weight:700}
 .linkbtn{appearance:none;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
 
@@ -503,8 +506,29 @@ const picker = $('#picker'), ppill = $('#ppill');
 ORDER.forEach(c => {
   const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c;
   b.innerHTML = `<i style="--dh:${MAJORS[c].hue}"></i>${MAJORS[c].code}`; b.setAttribute('aria-label','Jurusan '+MAJORS[c].name);
-  b.addEventListener('click', () => setMajor(c)); picker.appendChild(b);
+  b.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setMajor(c); } }); picker.appendChild(b);
 });
+let pDrag = false, pIdx = -1, pLast = 0;
+function pNearest(cx){
+  const r = picker.getBoundingClientRect(), x = cx - r.left; let best = 0, bd = 1e9;
+  $$('button',picker).forEach((b,i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth/2 - x); if(d < bd){ bd = d; best = i; } });
+  return best;
+}
+function pMove(cx){
+  const r = picker.getBoundingClientRect(), bs = $$('button',picker), w = bs[Math.max(pIdx,0)].offsetWidth + 8;
+  const x = clamp(cx - r.left - w/2, 1, r.width - w - 1), st = Math.min(Math.abs(cx-pLast)*1.6, 20); pLast = cx;
+  ppill.style.width = (w+st)+'px'; ppill.style.transform = `translateX(${(x-st/2).toFixed(1)}px) scale(1.1)`;
+  const idx = pNearest(cx);
+  if(idx !== pIdx){ pIdx = idx; bs.forEach((b,i) => b.classList.toggle('on', i===idx)); if(navigator.vibrate) navigator.vibrate(6); }
+}
+picker.addEventListener('pointerdown', e => { pDrag = true; pLast = e.clientX; pIdx = pNearest(e.clientX); picker.setPointerCapture(e.pointerId); picker.classList.add('dragging'); ppill.classList.add('grab'); pMove(e.clientX); });
+picker.addEventListener('pointermove', e => { if(pDrag) pMove(e.clientX); });
+function pEnd(e, cancel){
+  if(!pDrag) return; pDrag = false; picker.classList.remove('dragging'); ppill.classList.remove('grab');
+  if(!cancel) setMajor(ORDER[pNearest(e.clientX)]);
+  $$('button',picker).forEach(b => b.classList.toggle('on', b.dataset.c===current)); movePPill();
+}
+picker.addEventListener('pointerup', e => pEnd(e,false)); picker.addEventListener('pointercancel', e => pEnd(e,true));
 function movePPill(){ const b = $('button.on',picker); if(!b) return; ppill.style.width = b.offsetWidth+'px'; ppill.style.transform = `translateX(${b.offsetLeft}px)`; }
 function setMajor(code, first){
   if(!MAJORS[code]) code = 'tkj';
